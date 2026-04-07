@@ -1,18 +1,6 @@
 import React from 'react';
 import { showFormattedDate } from '../utils';
-
-function NoteActionButton({ variant, onClick, children, dataTestId }) {
-  return (
-    <button
-      className={`note-item__${variant}-button`}
-      type="button"
-      onClick={onClick}
-      data-testid={dataTestId}
-    >
-      {children}
-    </button>
-  );
-}
+import NoteActionButton from './NoteActionButton';
 
 function NoteItem({ note, onDelete, onArchive, searchKeyword = '' }) {
   const highlightText = (text, keyword) => {
@@ -28,11 +16,7 @@ function NoteItem({ note, onDelete, onArchive, searchKeyword = '' }) {
   };
 
   return (
-    <div
-      className="note-item"
-      data-testid="note-item"
-      data-note-id={note?.id}
-    >
+    <div className="note-item" data-testid="note-item" data-note-id={note?.id}>
       <div className="note-item__content" data-testid="note-item-content">
         <h3 className="note-item__title" data-testid="note-item-title">
           {highlightText(note.title, searchKeyword)}

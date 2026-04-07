@@ -2,6 +2,7 @@ import React from 'react';
 import { getInitialData } from '../utils';
 import NoteInput from './NoteInput';
 import NotesList from './NotesList';
+import NoteSearch from './NoteSearch';
 
 class App extends React.Component {
   constructor(props) {
@@ -56,7 +57,9 @@ class App extends React.Component {
   render() {
     const { notes, searchKeyword } = this.state;
 
-    const filteredNotes = notes.filter((note) => note.title.toLowerCase().includes(searchKeyword.toLowerCase()));
+    const filteredNotes = notes.filter((note) =>
+      note.title.toLowerCase().includes(searchKeyword.toLowerCase())
+    );
     filteredNotes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     const activeNotes = filteredNotes.filter((note) => !note.archived);
@@ -66,9 +69,10 @@ class App extends React.Component {
       <div className="note-app" data-testid="note-app">
         <div className="note-app__header" data-testid="note-app-header">
           <h1>Notes</h1>
-          <div className="note-search" data-testid="note-search">
-            <input type="text" placeholder='Cari catatan... ' value={this.state.searchKeyword} onChange={this.onSearchHandler} data-testid="note-search-input"/>
-          </div>
+          <NoteSearch
+            searchKeyword={this.state.searchKeyword}
+            onSearchChange={this.onSearchHandler}
+          />
         </div>
         <div className="note-app__body" data-testid="note-app-body">
           <NoteInput addNote={this.onAddNoteHandler} />
@@ -76,7 +80,7 @@ class App extends React.Component {
             aria-labelledby="active-notes-title"
             data-testid="active-notes-section"
           >
-            <h2 id="active-notes-title">Catatan Aktif</h2>
+            <h2 id="active-notes-title">Catatan Aktif ({activeNotes.length})</h2>
             <NotesList
               notes={activeNotes}
               onDelete={this.onDeleteHandler}
@@ -89,7 +93,7 @@ class App extends React.Component {
             aria-labelledby="archived-notes-title"
             data-testid="archived-notes-section"
           >
-            <h2 id="archived-notes-title">Arsip</h2>
+            <h2 id="archived-notes-title">Arsip ({archivedNotes.length})</h2>
             <NotesList
               notes={archivedNotes}
               onDelete={this.onDeleteHandler}
